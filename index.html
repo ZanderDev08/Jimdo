@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="overflow-x-hidden max-w-full min-w-full mx-auto font-['Geologica',sans-serif]">
 <head>
     <meta charset="UTF-8">
@@ -226,56 +226,122 @@ tailwind.config = {
                             </svg>
                         </a>
 
-                        <div class="dropdown-menu b-tools flex flex-row justify-around opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 ease-out [&.show]:opacity-100 [&.show]:visible [&.show]:translate-y-0 [&.show]:pointer-events-auto absolute top-[145%] left-[10%] bg-white py-[30px] px-5 shadow-[0_4px_12px_rgba(0,0,0,0.15)] z-[999] min-w-[300px] mt-2.5">
-                            <div class="b-menu bg-white py-[30px] px-5 -my-[30px] -mr-2.5 -ml-[50px]">
-                                <h1 class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Get Found</h1>
-                                <ul class="list-none flex flex-col items-start leading-[1.5] gap-[5px] m-0">
-                                    <li class="text-left p-2 relative">
-                                        <a href="#" class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Jimdo Local<br>
-                                            <span class="subtitle text-[14px] font-light">Google Business, Facebook &amp; Co</span>
-                                        </a>
-                                    </li>
-                                    <li class="text-left p-2 relative">
-                                        <a href="#" class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Social Media Integration<br>
-                                            <span class="subtitle text-[14px] font-light">Promote your Facebook and Instagram</span>
-                                        </a>
-                                    </li>
-                                    <li class="text-left p-2 relative">
-                                        <a href="#" class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Your Own Domain<br>
-                                            <span class="subtitle text-[14px] font-light">Your own Domain</span>
-                                        </a>
-                                    </li>
-                                </ul>
+                        <div class="dropdown-menu b-tools fixed top-[90px] inset-x-0 mx-auto w-[min(1380px,calc(100vw-3rem))] flex flex-row items-stretch bg-white shadow-[0_12px_32px_rgba(0,0,0,0.12)] opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 ease-out [&.show]:opacity-100 [&.show]:visible [&.show]:translate-y-0 [&.show]:pointer-events-auto z-[999]">
+                            <!-- Main 3 Solution Columns -->
+                            <div class="flex-1 bg-white px-10 pt-9 pb-11 grid grid-cols-3 gap-8">
+                                <!-- Get Found -->
+                                <div class="b-menu flex flex-col">
+                                    <a href="#" class="group flex items-center justify-between bg-[#f5f6f8] hover:bg-[#eceff4] rounded-[4px] px-4 py-3 no-underline transition-colors">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="text-[16px] font-medium text-[#001453] group-hover:text-[#004ced] transition-colors">Get Found</span>
+                                            <span class="inline-flex items-center justify-center rounded-full bg-[#ecd9ff] px-2.5 py-[2px] text-[10px] font-semibold uppercase tracking-[0.04em] text-[#1a1333] leading-tight">NEW</span>
+                                        </span>
+                                        <svg class="w-4 h-4 text-[#001453] group-hover:text-[#004ced] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+                                        </svg>
+                                    </a>
+                                    <ul class="list-none flex flex-col gap-5 m-0 p-0 mt-6">
+                                        <li class="text-left p-0 m-0">
+                                            <div>
+                                                <a href="#" class="group block px-4 no-underline">
+                                                    <span class="block text-[15px] font-semibold text-[#001453] group-hover:text-[#004ced] transition-colors leading-[1.35]">Jimdo Local</span>
+                                                    <span class="subtitle block text-[13.5px] font-light text-[#6d758d] mt-0.5 leading-[1.4]">Google Business, Facebook &amp; Co.</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li class="text-left p-0 m-0">
+                                            <div>
+                                                <a href="#" class="group block px-4 no-underline">
+                                                    <span class="block text-[15px] font-semibold text-[#001453] group-hover:text-[#004ced] transition-colors leading-[1.35]">Social Media integration</span>
+                                                    <span class="subtitle block text-[13.5px] font-light text-[#6d758d] mt-0.5 leading-[1.4]">Promote your Facebook and Instagram</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li class="text-left p-0 m-0">
+                                            <div>
+                                                <a href="#" class="group block px-4 no-underline">
+                                                    <span class="block text-[15px] font-semibold text-[#001453] group-hover:text-[#004ced] transition-colors leading-[1.35]">Your own domain</span>
+                                                    <span class="subtitle block text-[13.5px] font-light text-[#6d758d] mt-0.5 leading-[1.4]">A website that fits your brand</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Get Booked -->
+                                <div class="b-menu flex flex-col">
+                                    <a href="#" class="group flex items-center justify-between bg-[#f5f6f8] hover:bg-[#eceff4] rounded-[4px] px-4 py-3 no-underline transition-colors">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="text-[16px] font-medium text-[#001453] group-hover:text-[#004ced] transition-colors">Get Booked</span>
+                                            <span class="inline-flex items-center justify-center rounded-full bg-[#ecd9ff] px-2.5 py-[2px] text-[10px] font-semibold uppercase tracking-[0.04em] text-[#1a1333] leading-tight">NEW</span>
+                                        </span>
+                                        <svg class="w-4 h-4 text-[#001453] group-hover:text-[#004ced] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+                                        </svg>
+                                    </a>
+                                    <ul class="list-none flex flex-col gap-5 m-0 p-0 mt-6">
+                                        <li class="text-left p-0 m-0">
+                                            <div>
+                                                <a href="#" class="group block px-4 no-underline">
+                                                    <span class="block text-[15px] font-semibold text-[#001453] group-hover:text-[#004ced] transition-colors leading-[1.35]">Online bookings</span>
+                                                    <span class="subtitle block text-[13.5px] font-light text-[#6d758d] mt-0.5 leading-[1.4]">Take appointments via your website</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li class="text-left p-0 m-0">
+                                            <div>
+                                                <a href="#" class="group block px-4 no-underline">
+                                                    <span class="block text-[15px] font-semibold text-[#001453] group-hover:text-[#004ced] transition-colors leading-[1.35]">Smart forms</span>
+                                                    <span class="subtitle block text-[13.5px] font-light text-[#6d758d] mt-0.5 leading-[1.4]">Create a contact form for any occasion</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Get Paid -->
+                                <div class="b-menu flex flex-col">
+                                    <a href="#" class="group flex items-center justify-between bg-[#f5f6f8] hover:bg-[#eceff4] rounded-[4px] px-4 py-3 no-underline transition-colors">
+                                        <span class="flex items-center gap-2.5">
+                                            <span class="text-[16px] font-medium text-[#001453] group-hover:text-[#004ced] transition-colors">Get Paid</span>
+                                            <span class="inline-flex items-center justify-center rounded-full bg-[#ecd9ff] px-2.5 py-[2px] text-[10px] font-semibold uppercase tracking-[0.04em] text-[#1a1333] leading-tight">NEW</span>
+                                        </span>
+                                        <svg class="w-4 h-4 text-[#001453] group-hover:text-[#004ced] group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5l5 5-5 5" />
+                                        </svg>
+                                    </a>
+                                    <ul class="list-none flex flex-col gap-5 m-0 p-0 mt-6">
+                                        <li class="text-left p-0 m-0">
+                                            <div>
+                                                <a href="#" class="group block px-4 no-underline">
+                                                    <span class="block text-[15px] font-semibold text-[#001453] group-hover:text-[#004ced] transition-colors leading-[1.35]">Payment links</span>
+                                                    <span class="subtitle block text-[13.5px] font-light text-[#6d758d] mt-0.5 leading-[1.4]">Share a link, get paid</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                        <li class="text-left p-0 m-0">
+                                            <div>
+                                                <a href="#" class="group block px-4 no-underline">
+                                                    <span class="block text-[15px] font-semibold text-[#001453] group-hover:text-[#004ced] transition-colors leading-[1.35]">Sell on Facebook &amp; Instagram</span>
+                                                    <span class="subtitle block text-[13.5px] font-light text-[#6d758d] mt-0.5 leading-[1.4]">Reach buyers where they scroll</span>
+                                                </a>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
                             </div>
 
-                            <div class="b-menu bg-white py-[30px] px-5 -my-[30px] -mr-2.5 -ml-[50px]">
-                                <h1 class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Get Booked</h1>
-                                <ul class="list-none flex flex-col items-start leading-[1.5] gap-[5px] m-0">
-                                    <li class="text-left p-2 relative">
-                                        <a href="#" class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Online Bookings<br>
-                                            <span class="subtitle text-[14px] font-light">Take Appointments via your Website</span>
-                                        </a>
-                                    </li>
-                                    <li class="text-left p-2 relative">
-                                        <a href="#" class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Smart Forms<br>
-                                            <span class="subtitle text-[14px] font-light">Create a contact form for any Occasion</span>
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="b-menu bg-white py-[30px] px-5 -my-[30px] -mr-2.5 -ml-[50px]">
-                                <h1 class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Get Paid</h1>
-                                <ul class="list-none flex flex-col items-start leading-[1.5] gap-[5px] m-0">
-                                    <li class="text-left p-2 relative">
-                                        <a href="#" class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Payment links<br>
-                                            <span class="subtitle text-[14px] font-light">Share a link, get paid</span>
-                                        </a>
-                                    </li>
-                                    <li class="text-left p-2 relative">
-                                        <a href="#" class="block w-full text-left no-underline text-[#001453] font-medium text-[15px] mx-5 transition-colors duration-300 hover:text-[#004ced]">Sell on Facebook &amp; Instagram<br>
-                                            <span class="subtitle text-[14px] font-light">Reach buyers where they scroll</span>
-                                        </a>
+                            <!-- Right Sidebar: More Useful Tools -->
+                            <div class="w-[26%] min-w-[280px] shrink-0 bg-[#f5f6f8] px-10 pt-9 pb-11 flex flex-col">
+                                <h2 class="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#004ced] m-0 pt-3 mb-11 text-left">MORE USEFUL TOOLS</h2>
+                                <ul class="list-none flex flex-col gap-5 m-0 p-0">
+                                    <li class="text-left p-0 m-0">
+                                        <div>
+                                            <a href="#" class="group block no-underline">
+                                                <span class="block text-[15px] font-semibold text-[#001453] group-hover:text-[#004ced] transition-colors leading-[1.35]">Warning-proof legal texts</span>
+                                                <span class="subtitle block text-[13.5px] font-light text-[#6d758d] mt-0.5 leading-[1.4]">For privacy &amp; Co</span>
+                                            </a>
+                                        </div>
                                     </li>
                                 </ul>
                             </div>
@@ -1166,7 +1232,6 @@ tailwind.config = {
     </div>
 </section>
 
-    <!-- ==================== Gallery  ==================== -->
     <!-- ==================== Gallery ==================== -->
 <section class="design w-full bg-white py-16 sm:py-20 relative text-center overflow-hidden select-none px-9 font-euclid">
     <div class="max-w-5xl mx-auto px-4">
