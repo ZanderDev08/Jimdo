@@ -1248,37 +1248,39 @@ tailwind.config = {
         <div class="carousel-track flex items-center will-change-transform" id="carouselTrack" style="transition: transform 500ms ease-out;">
 
             <!-- Slides -->
-            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="0">
+            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="1">
+                <img src="src/img/portfolio1.webp" alt="Herzlich Willkommen portfolio" class="w-full h-auto object-contain block pointer-events-none">
+            </div>
+            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="2">
                 <img src="src/img/portfolio2.webp" alt="OH DEAR portfolio" class="w-full h-auto object-contain block pointer-events-none">
             </div>
 
-            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="1">
+            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="3">
                 <img src="src/img/portfolio3.webp" alt="Curio products portfolio" class="w-full h-auto object-contain block pointer-events-none">
             </div>
 
             
-            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="2">
+            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="4">
                 <img src="src/img/portfolio4.webp" alt="Design portfolio 4" class="w-full h-auto object-contain block pointer-events-none">
             </div>   
 
-            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="3">
+            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="5">
                 <img src="src/img/portfolio5.webp" alt="Design portfolio 5" class="w-full h-auto object-contain block pointer-events-none">
             </div>
 
-            <div class="carousel-slide shrink-0 w-[85vw] max-w-[480px] lg:max-w-[600px] mx-3 sm:mx-4 cursor-pointer bg-transparent" data-index="4">
-                <img src="src/img/portfolio1.webp" alt="Herzlich Willkommen portfolio" class="w-full h-auto object-contain block pointer-events-none">
-            </div>
+        
             
         </div>
     </div>
 
     <!-- Pagination Dots (Total original 5 dots) -->
     <div class="flex items-center justify-center gap-10 mt-8" id="carouselDots">
-        <button type="button" aria-label="Go to slide 1" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="0"></button>
-        <button type="button" aria-label="Go to slide 2" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="1"></button>
-        <button type="button" aria-label="Go to slide 3" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="2"></button>
-        <button type="button" aria-label="Go to slide 4" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="3"></button>
-        <button type="button" aria-label="Go to slide 5" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="4"></button>
+        <button type="button" aria-label="Go to slide 1" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="1"></button>
+        <button type="button" aria-label="Go to slide 2" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="2"></button>
+        <button type="button" aria-label="Go to slide 3" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="3"></button>
+        <button type="button" aria-label="Go to slide 4" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="4"></button>
+        <button type="button" aria-label="Go to slide 5" class="carousel-dot w-3 h-3 rounded-full bg-gray-300 transition-all duration-300 cursor-pointer hover:bg-gray-400" data-index="5"></button>
+        
     </div>
 </section>
 
@@ -1907,165 +1909,324 @@ document.addEventListener('DOMContentLoaded', function () {
             if (event.key === 'Escape') languagePickers.forEach((picker) => setLanguageMenuOpen(picker, false));
         });
 
-        // =====================================================================
-        // Inspiration Carousel Slider Interactivity (Matches Jimdo Gallery)
-        // =====================================================================
-    const inspirationContainer = document.getElementById('inspirationCarousel');
+
+// ============================================================
+// INFINITE CAROUSEL - IMAGES + PAGINATION DOTS
+// ============================================================
+
+const inspirationContainer = document.getElementById('inspirationCarousel');
 const carouselTrack = document.getElementById('carouselTrack');
-const carouselDots = document.querySelectorAll('.carousel-dot');
+const carouselDots = Array.from(document.querySelectorAll('.carousel-dot'));
 
-let originalSlides = Array.from(carouselTrack.querySelectorAll('.carousel-slide'));
-const totalOriginal = originalSlides.length;
+if (inspirationContainer && carouselTrack && carouselDots.length) {
 
-// Clone slides for seamless infinite looping
-const clonedBefore = originalSlides.slice(-2).map(slide => slide.cloneNode(true));
-const clonedAfter = originalSlides.slice(0, 2).map(slide => slide.cloneNode(true));
+    const originalSlides = Array.from(
+        carouselTrack.querySelectorAll('.carousel-slide')
+    );
 
-clonedBefore.forEach(node => {
-    node.classList.add('cloned');
-    carouselTrack.insertBefore(node, carouselTrack.firstChild);
-});
-clonedAfter.forEach(node => {
-    node.classList.add('cloned');
-    carouselTrack.appendChild(node);
-});
+    const totalOriginal = originalSlides.length;
+    const cloneCount = 2;
 
-let allSlides = document.querySelectorAll('.carousel-slide');
-let currentIndex = 2; // Offset by prepended clones
+    if (totalOriginal === 5 && carouselDots.length === 5) {
 
-let startX = 0;
-let currentTranslate = 0;
-let prevTranslate = 0;
-let isDragging = false;
-let isTransitioning = false;
+        // Create clones before and after the original slides
+        const clonedBefore = originalSlides
+            .slice(-cloneCount)
+            .map(slide => slide.cloneNode(true));
 
-function getSlideOffset(index) {
-    const targetSlide = allSlides[index];
-    if (!targetSlide || !inspirationContainer) return 0;
-    const containerCenter = inspirationContainer.offsetWidth / 2;
-    const slideCenter = targetSlide.offsetLeft + (targetSlide.offsetWidth / 2);
-    return containerCenter - slideCenter;
-}
+        const clonedAfter = originalSlides
+            .slice(0, cloneCount)
+            .map(slide => slide.cloneNode(true));
 
-function updateSlideStyles(activeIndex) {
-    const realActiveIndex = (activeIndex - 2 + totalOriginal) % totalOriginal;
+        clonedBefore.forEach(slide => {
+            slide.classList.add('cloned');
+            carouselTrack.insertBefore(slide, carouselTrack.firstChild);
+        });
 
-    carouselDots.forEach((dot, dIdx) => {
-        if (dIdx === realActiveIndex) {
-            dot.classList.remove('bg-gray-300');
-            dot.classList.add('bg-[#004ced]');
-        } else {
-            dot.classList.remove('bg-[#004ced]');
-            dot.classList.add('bg-gray-300');
+        clonedAfter.forEach(slide => {
+            slide.classList.add('cloned');
+            carouselTrack.appendChild(slide);
+        });
+
+        const allSlides = Array.from(
+            carouselTrack.querySelectorAll('.carousel-slide')
+        );
+
+        // Start at the first original image
+        let currentIndex = cloneCount;
+
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+
+        let startX = 0;
+        let isDragging = false;
+        let isTransitioning = false;
+        let wasDragged = false;
+        let activePointerId = null;
+
+        // Calculate the position needed to center a slide
+        function getSlideOffset(index) {
+            const slide = allSlides[index];
+
+            if (!slide) return 0;
+
+            const containerCenter =
+                inspirationContainer.clientWidth / 2;
+
+            const slideCenter =
+                slide.offsetLeft + slide.offsetWidth / 2;
+
+            return containerCenter - slideCenter;
         }
-    });
-}
 
-function setTrackPosition(xPos) {
-    carouselTrack.style.transform = `translateX(${xPos}px)`;
-}
+        // Update the active pagination dot
+        function updateDots() {
+            const realIndex =
+                ((currentIndex - cloneCount) % totalOriginal
+                + totalOriginal) % totalOriginal;
 
-function moveToSlide(index, smooth = true) {
-    currentIndex = index;
-    prevTranslate = getSlideOffset(currentIndex);
-    currentTranslate = prevTranslate;
+            carouselDots.forEach((dot, index) => {
+                const active = index === realIndex;
 
-    if (smooth) {
-        carouselTrack.style.transition = 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1)';
+                dot.classList.toggle('bg-[#004ced]', active);
+                dot.classList.toggle('bg-gray-300', !active);
+
+                dot.setAttribute(
+                    'aria-current',
+                    active ? 'true' : 'false'
+                );
+
+                dot.setAttribute(
+                    'aria-label',
+                    `Go to slide ${index + 1}${active ? ', current slide' : ''}`
+                );
+
+                dot.style.transform = active ? 'scale(1.2)' : 'scale(1)';
+            });
+        }
+
+        // Apply track position
+        function setTrackPosition(position) {
+            carouselTrack.style.transform =
+                `translate3d(${position}px, 0, 0)`;
+        }
+
+        // Move to a particular slide
+        function moveToSlide(index, smooth = true) {
+
+            currentIndex = index;
+
+            const targetPosition = getSlideOffset(currentIndex);
+
+            const hasMovement =
+                Math.abs(currentTranslate - targetPosition) > 0.5;
+
+            carouselTrack.style.transition = smooth
+                ? 'transform 500ms cubic-bezier(0.25, 1, 0.5, 1)'
+                : 'none';
+
+            currentTranslate = targetPosition;
+            prevTranslate = targetPosition;
+
+            setTrackPosition(targetPosition);
+            updateDots();
+
+            if (!smooth || !hasMovement) {
+                isTransitioning = false;
+            }
+        }
+
+        // Seamless infinite loop
+        carouselTrack.addEventListener('transitionend', (event) => {
+
+            if (
+                event.target !== carouselTrack ||
+                event.propertyName !== 'transform'
+            ) return;
+
+            // If on a cloned slide, jump to its original
+            // equivalent without animation.
+            if (currentIndex < cloneCount) {
+
+                moveToSlide(
+                    currentIndex + totalOriginal,
+                    false
+                );
+
+            } else if (currentIndex >= cloneCount + totalOriginal) {
+
+                moveToSlide(
+                    currentIndex - totalOriginal,
+                    false
+                );
+
+            } else {
+                updateDots();
+            }
+
+            isTransitioning = false;
+        });
+
+        // Navigate using the shortest direction
+        function goToRealSlide(realIndex) {
+
+            if (isTransitioning || isDragging) return;
+
+            const currentRealIndex =
+                ((currentIndex - cloneCount) % totalOriginal
+                + totalOriginal) % totalOriginal;
+
+            let difference = realIndex - currentRealIndex;
+
+            // Choose the shortest route
+            if (difference > totalOriginal / 2) {
+                difference -= totalOriginal;
+            } else if (difference < -totalOriginal / 2) {
+                difference += totalOriginal;
+            }
+
+            if (difference === 0) return;
+
+            isTransitioning = true;
+
+            moveToSlide(currentIndex + difference, true);
+        }
+
+        // Find the nearest slide after dragging
+        function snapToNearest() {
+
+            let closestIndex = currentIndex;
+            let minDistance = Infinity;
+
+            allSlides.forEach((slide, index) => {
+
+                const slidePosition = getSlideOffset(index);
+
+                const distance = Math.abs(
+                    currentTranslate - slidePosition
+                );
+
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = index;
+                }
+            });
+
+            isTransitioning = true;
+            moveToSlide(closestIndex, true);
+        }
+
+        // Pointer drag start
+        function dragStart(event) {
+
+            if (
+                isTransitioning ||
+                (event.pointerType === 'mouse' && event.button !== 0)
+            ) return;
+
+            isDragging = true;
+            wasDragged = false;
+            activePointerId = event.pointerId;
+
+            startX = event.clientX;
+
+            carouselTrack.style.transition = 'none';
+
+            inspirationContainer.classList.add('cursor-grabbing');
+        }
+
+        // Pointer drag movement
+        function dragMove(event) {
+
+            if (
+                !isDragging ||
+                event.pointerId !== activePointerId
+            ) return;
+
+            const difference = event.clientX - startX;
+
+            if (Math.abs(difference) > 5) {
+                wasDragged = true;
+            }
+
+            currentTranslate = prevTranslate + difference;
+
+            setTrackPosition(currentTranslate);
+        }
+
+        // Pointer drag end
+        function dragEnd(event) {
+
+            if (
+                !isDragging ||
+                event.pointerId !== activePointerId
+            ) return;
+
+            isDragging = false;
+            activePointerId = null;
+
+            inspirationContainer.classList.remove('cursor-grabbing');
+
+            snapToNearest();
+        }
+
+        // Pointer events work for both mouse and touch
+        inspirationContainer.addEventListener(
+            'pointerdown',
+            dragStart
+        );
+
+        window.addEventListener('pointermove', dragMove);
+        window.addEventListener('pointerup', dragEnd);
+        window.addEventListener('pointercancel', dragEnd);
+
+        // Allow clicking a slide to navigate to it
+        allSlides.forEach((slide, index) => {
+
+            slide.addEventListener('click', () => {
+
+                if (wasDragged) {
+                    wasDragged = false;
+                    return;
+                }
+
+                const realIndex =
+                    ((index - cloneCount) % totalOriginal
+                    + totalOriginal) % totalOriginal;
+
+                goToRealSlide(realIndex);
+            });
+        });
+
+        // Pagination dot navigation
+        carouselDots.forEach((dot, index) => {
+
+            dot.addEventListener('click', () => {
+                goToRealSlide(index);
+            });
+        });
+
+        // Recalculate positions when screen size changes
+        window.addEventListener('resize', () => {
+
+            if (isDragging) return;
+
+            moveToSlide(currentIndex, false);
+        });
+
+        // Initial positioning
+        requestAnimationFrame(() => {
+            moveToSlide(cloneCount, false);
+        });
+
     } else {
-        carouselTrack.style.transition = 'none';
+        console.warn(
+            'Carousel requires exactly 5 images and 5 pagination dots.'
+        );
     }
-
-    setTrackPosition(currentTranslate);
-    updateSlideStyles(currentIndex);
 }
 
-// Handle infinite re-indexing seamlessly after transition ends
-carouselTrack.addEventListener('transitionend', () => {
-    isTransitioning = false;
-    if (currentIndex >= totalOriginal + 2) {
-        moveToSlide(2, false);
-    } else if (currentIndex < 2) {
-        moveToSlide(totalOriginal + 1, false);
-    }
-});
-
-// Calculate nearest slide after free drag release
-function snapToNearest() {
-    let closestIndex = currentIndex;
-    let minDistance = Infinity;
-
-    allSlides.forEach((slide, idx) => {
-        const slidePos = getSlideOffset(idx);
-        const dist = Math.abs(currentTranslate - slidePos);
-        if (dist < minDistance) {
-            minDistance = dist;
-            closestIndex = idx;
-        }
-    });
-
-    isTransitioning = true;
-    moveToSlide(closestIndex, true);
-}
-
-// Start Free Drag
-function dragStart(e) {
-    if (isTransitioning) return;
-    isDragging = true;
-    startX = e.type.includes('touch') ? e.touches[0].clientX : e.pageX;
-    carouselTrack.style.transition = 'none';
-    inspirationContainer.classList.add('cursor-grabbing');
-}
-
-// Free Drag Movement
-function dragMove(e) {
-    if (!isDragging) return;
-    const currentX = e.type.includes('touch') ? e.touches[0].clientX : e.pageX;
-    const diff = currentX - startX;
-    currentTranslate = prevTranslate + diff;
-    setTrackPosition(currentTranslate);
-}
-
-// End Free Drag & Snap
-function dragEnd() {
-    if (!isDragging) return;
-    isDragging = false;
-    inspirationContainer.classList.remove('cursor-grabbing');
-    snapToNearest();
-}
-
-// Touch & Mouse Event Listeners
-inspirationContainer.addEventListener('mousedown', dragStart);
-window.addEventListener('mousemove', dragMove);
-window.addEventListener('mouseup', dragEnd);
-
-inspirationContainer.addEventListener('touchstart', dragStart, { passive: true });
-window.addEventListener('touchmove', dragMove, { passive: true });
-window.addEventListener('touchend', dragEnd);
-
-// Dot & Direct Slide Click Handlers
-allSlides.forEach((slide, idx) => {
-    slide.addEventListener('click', (e) => {
-        // Prevent click trigger if user was dragging
-        if (Math.abs(currentTranslate - prevTranslate) > 5) return;
-        isTransitioning = true;
-        moveToSlide(idx, true);
-    });
-});
-
-carouselDots.forEach((dot, idx) => {
-    dot.addEventListener('click', () => {
-        if (isTransitioning) return;
-        isTransitioning = true;
-        moveToSlide(idx + 2, true);
-    });
-});
-
-window.addEventListener('resize', () => moveToSlide(currentIndex, false));
-
-// Initialize on page load
-setTimeout(() => moveToSlide(currentIndex, false), 100);
-    </script>
+</script>
 
 <script type="module" src="/src/main.js"></script>
 </body>
