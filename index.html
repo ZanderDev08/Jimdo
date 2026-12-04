@@ -2124,12 +2124,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Start Free Drag
     function dragStart(e) {
-        if (isTransitioning) return;
-        isDragging = true;
-        startX = e.type.includes('touch') ? e.touches[0].clientX : e.pageX;
-        carouselTrack.style.transition = 'none';
-        inspirationContainer.classList.add('cursor-grabbing');
-    }
+    isTransitioning = false; // Unlock dragging
+    isDragging = true;
+
+    startX = e.type.includes('touch')
+        ? e.touches[0].clientX
+        : e.pageX;
+
+    carouselTrack.style.transition = 'none';
+    inspirationContainer.classList.add('cursor-grabbing');
+}
 
     // Free Drag Movement
     function dragMove(e) {
@@ -2157,15 +2161,8 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('touchmove', dragMove, { passive: true });
     window.addEventListener('touchend', dragEnd);
 
-    // Dot & Direct Slide Click Handlers
-    allSlides.forEach((slide, idx) => {
-        slide.addEventListener('click', (e) => {
-            // Prevent click trigger if user was dragging
-            if (Math.abs(currentTranslate - prevTranslate) > 5) return;
-            isTransitioning = true;
-            moveToSlide(idx, true);
-        });
-    });
+
+   
 
     carouselDots.forEach((dot, idx) => {
         dot.addEventListener('click', () => {
