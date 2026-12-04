@@ -87,8 +87,9 @@ tailwind.config = {
 
 <body class="overflow-x-hidden max-w-full min-w-full mx-auto font-geologica text-black">
 
-
-
+    <!-- ===================================================================== -->
+    <!--  Website NAVBAR Section                                               -->
+    <!-- ===================================================================== --> 
 <div class="pt-0.5 hero bg-[white] w-full flex justify-center relative ">
     <nav class="fixed top-0 left-0 w-full h-[90px] max-[991px]:h-[68px] shadow-[0_2px_4px_rgba(0,0,0,0.08)] bg-white z-[1000] px-4">
         <div class="max-w-[1536px] w-full h-full mx-auto flex items-center gap-4">
@@ -491,7 +492,7 @@ tailwind.config = {
                 <ul id="mobileMainMenuList" class="flex flex-col items-start w-full m-0 p-0 px-2 ">
                     <!-- Website --> 
                     <li class="w-full border-[#f0f0f0] py-[18px] px-0 list-none text-[1.25rem] font-bold font-euclid text-[#001453] relative">
-                        <a href="#" class="menu-toggle flex justify-between  items-center w-full no-underline text-[#001453]" data-target="websiteSubmenu" aria-expanded="false" aria-controls="websiteSubmenu">
+                        <a href="#" class="menu-toggle flex justify-between  items-center w-full no-underline text-[#001453] hover:text-[#004ced] " data-target="websiteSubmenu" aria-expanded="false" aria-controls="websiteSubmenu"  >
                             <span>Website</span>
                             <svg aria-hidden="true" width="16" height="16" class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -501,7 +502,7 @@ tailwind.config = {
 
                     <!-- Online Store -->
                     <li class="w-full border-[#f0f0f0] py-[25px] px-0 list-none text-[1.25rem] font-bold text-[#001453] relative">
-                        <a href="#" class="menu-toggle flex justify-between items-center w-full no-underline text-[#001453]" data-target="storeSubmenu" aria-expanded="false" aria-controls="storeSubmenu">
+                        <a href="#" class="menu-toggle flex justify-between items-center w-full no-underline text-[#001453] hover:text-[#004ced] " data-target="storeSubmenu" aria-expanded="false" aria-controls="storeSubmenu">
                             <span>Online Store</span>
                             <svg aria-hidden="true" width="16" height="16" class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -511,7 +512,7 @@ tailwind.config = {
 
                     <!-- Solutions -->
                     <li class="w-full border-[#f0f0f0] py-[25px] px-0 list-none text-[1.25rem] font-bold text-[#001453] relative">
-                        <a href="#" class="menu-toggle flex justify-between items-center w-full no-underline text-[#001453]" data-target="solutionsSubmenu" aria-expanded="false" aria-controls="solutionsSubmenu">
+                        <a href="#" class="menu-toggle flex justify-between items-center w-full no-underline text-[#001453] hover:text-[#004ced] " data-target="solutionsSubmenu" aria-expanded="false" aria-controls="solutionsSubmenu">
                             <span>Solutions</span>
                             <svg aria-hidden="true" width="16" height="16" class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -521,14 +522,14 @@ tailwind.config = {
 
                     <!-- Pricing -->
                     <li class="w-full  border-[#f0f0f0] py-[25px] px-0 list-none text-[1.25rem] font-bold text-[#001453] relative">
-                        <a href="#" class="flex justify-between items-center w-full no-underline text-[#001453]">
+                        <a href="#" class="flex justify-between items-center w-full no-underline text-[#001453] hover:text-[#004ced]">
                             <span>Pricing</span>
                         </a>
                     </li>
 
                     <!-- Community -->
                     <li class="w-full  border-[#f0f0f0] py-[25px] px-0 list-none text-[1.25rem] font-bold text-[#001453] relative">
-                        <a href="#" class="flex justify-between items-center w-full no-underline text-[#001453]">
+                        <a href="#" class="flex justify-between items-center w-full no-underline text-[#001453] hover:text-[#004ced]">
                             <span>Community</span>
                         </a>
                     </li>
@@ -537,7 +538,7 @@ tailwind.config = {
 
                     <!-- Blog -->
                     <li class="mt-16 w-full  border-[#f0f0f0] py-[25px] px-0 list-none text-[1.25rem] font-bold text-[#001453] relative">
-                        <a href="#" class="menu-toggle flex justify-between items-center w-full no-underline text-[#001453]" data-target="blogSubmenu" aria-expanded="false" aria-controls="blogSubmenu">
+                        <a href="#" class="menu-toggle flex justify-between items-center w-full no-underline text-[#001453] hover:text-[#004ced]" data-target="blogSubmenu" aria-expanded="false" aria-controls="blogSubmenu">
                             <span>Blog</span>
                             <svg aria-hidden="true" width="16" height="16" class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -547,7 +548,7 @@ tailwind.config = {
 
                     <!-- Help -->
                     <li class="w-full  border-[#f0f0f0] py-[25px] px-0 list-none text-[1.25rem] font-bold text-[#001453] relative">
-                        <a href="#" class="menu-toggle flex justify-between items-center w-full no-underline text-[#001453]" data-target="helpSubmenu" aria-expanded="false" aria-controls="helpSubmenu">
+                        <a href="#" class="menu-toggle flex justify-between items-center w-full no-underline text-[#001453] hover:text-[#004ced]" data-target="helpSubmenu" aria-expanded="false" aria-controls="helpSubmenu">
                             <span>Help</span>
                             <svg aria-hidden="true" width="16" height="16" class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
@@ -833,6 +834,7 @@ tailwind.config = {
        
     
 </div>
+
     <!-- ===================================================================== -->
     <!--  Website RIGHT TEXT CONTENT  Section                                  -->
     <!-- ===================================================================== -->   
@@ -1046,7 +1048,7 @@ tailwind.config = {
 
 
     </section>
-</div>
+
     <!-- ===================================================================== -->
     <!--  Website LEFT TEXT CONTENT  Section                                   -->
     <!-- ===================================================================== -->   
@@ -1337,8 +1339,6 @@ tailwind.config = {
         
     </div>
 </section>
-
-    
 
     <!-- ===================================================================== -->
     <!--  Website FAQ Section                                                  -->
@@ -1728,8 +1728,9 @@ tailwind.config = {
         </div>
     </section>
 
-    <!--  SCRIPTS                                      -->
-
+    <!-- ===================================================================== -->
+    <!-- Scripts                                                               -->
+    <!-- ===================================================================== -->
     <script>
 
 
@@ -1777,9 +1778,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 });
 </script>
-
-
-
 
     <script>
         // =====================================================================
